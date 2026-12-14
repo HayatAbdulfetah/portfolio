@@ -1,87 +1,75 @@
-# Hayat Portfolio
+# Hayat Abdulfetah — Personal Developer Portfolio
 
-A responsive personal portfolio website built with a static frontend and a lightweight Node.js + Express backend for contact form submissions.
-
-## Overview
-
-This project includes:
-- A responsive portfolio landing page with sections for Home, About, Skills, Projects, Profile, and Contact.
-- A contact form that submits messages to an Express API endpoint.
-- Simple JSON persistence using `messages.json`.
-- A Node.js server in `server.js` that serves the frontend and exposes API routes.
+A modern personal developer portfolio built with **Next.js (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, and **Lucide React**.
 
 ## Features
 
-- Responsive navigation menu and smooth scrolling
-- Read-more toggle for the About section
-- Project cards with click interaction
-- Contact form submission with client-side validation
-- Backend API for storing and retrieving contact messages
+- **Editorial & Developer-Focused Design**: Jewel Teal, Terracotta Coral & Warm Sand design system with alternating tinted section surfaces and custom light and dark themes, persisted in `localStorage` and synced with system preferences without theme flash on load.
+- **Typed Content Architecture**: Portfolio profile, featured and secondary projects, technical skills, experience timeline, and achievements are cleanly separated under `src/data/`.
+- **Interactive Project Showcase**: Featured project previews, an accessible project detail modal, and dedicated static project routes (`/projects/[slug]`).
+- **Printable Resume View**: Clean `/resume` route built from verified portfolio data with print-to-PDF support.
+- **Accessible & Responsive**: Semantic HTML, keyboard navigation, reduced-motion support, and responsive layouts across mobile, tablet, and desktop.
+
+## Repository Structure
+
+```text
+portfolio/
+├── public/
+│   ├── images/              # Portrait and visual assets
+│   ├── projects/            # Optional project screenshots
+│   └── certificates/        # Optional certificate assets
+├── src/
+│   ├── app/
+│   │   ├── projects/[slug]/ # Dedicated project detail pages
+│   │   ├── resume/          # Printable resume route
+│   │   ├── globals.css      # Design tokens & Tailwind theme
+│   │   ├── icon.svg         # Site favicon
+│   │   ├── layout.tsx       # Root layout, fonts, theme init, SEO metadata
+│   │   └── page.tsx         # Main single-page portfolio
+│   ├── components/
+│   │   ├── layout/          # Navbar & Footer
+│   │   ├── projects/        # Featured cards, modal, architecture previews
+│   │   ├── resume/          # Print button control
+│   │   ├── sections/        # Hero, About, Skills, Projects, Experience, Achievements, Contact
+│   │   └── ui/              # ThemeProvider, ThemeToggle, Reveal, Badge, SectionHeading
+│   ├── data/                # Strongly typed portfolio content
+│   ├── hooks/               # IntersectionObserver active section hook
+│   ├── lib/                 # Utility helpers
+│   └── types/               # TypeScript interfaces
+├── next.config.ts
+├── postcss.config.mjs
+├── tsconfig.json
+└── package.json
+```
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 18+ installed
-- npm available in your terminal
+- Node.js 18+ and npm
 
-### Install dependencies
+### Install Dependencies
 
 ```bash
 npm install
 ```
 
-### Run the app
-
-```bash
-npm start
-```
-
-Open `http://localhost:3000` in your browser.
-
-### Development mode
+### Run Development Server
 
 ```bash
 npm run dev
 ```
 
-This uses `nodemon` to automatically restart the server when `server.js` changes.
+Open `http://localhost:3000` in your browser.
 
-## API
+### Typecheck & Production Build
 
-### Submit a contact message
-
-- Endpoint: `POST /api/contact`
-- Request body: JSON with `name`, `email`, and `message`
-- Example:
-
-```json
-{
-  "name": "Hayat",
-  "email": "hayat@example.com",
-  "message": "Hello from the portfolio!"
-}
+```bash
+npm run typecheck
+npm run build
+npm start
 ```
 
-### Retrieve saved messages
+## Deploying
 
-- Endpoint: `GET /api/messages`
-- Response: JSON array of saved messages
-
-## Project Structure
-
-- `index.html` — portfolio frontend
-- `style.css` — styling for the site
-- `script.js` — frontend interactivity and contact form logic
-- `server.js` — Express server and API routes
-- `package.json` — project metadata and scripts
-- `messages.json` — saved contact messages
-
-## Notes
-
-- The contact form requires the Node.js server to be running, otherwise it cannot submit messages.
-- `messages.json` stores submitted messages locally.
-
-## License
-
-This project is licensed under the MIT License.
+This project is ready for deployment on **Vercel** (zero-config Next.js App Router support) or any Node.js hosting provider supporting `next build` and `next start`.

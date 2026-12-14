@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #F3EFE6;
+  --surface: #FAF7F0;
+  --surface-tinted: #E4ECE8;
+  --surface-muted: #EAE3D5;
+  --text-primary: #162427;
+  --text-secondary: #4A5D61;
+  --accent-primary: #0F766E;
+  --accent-fg: #FAF7F0;
+  --accent-coral: #C84B2B;
+  --accent-amber: #D98A2B;
+  --border: #D6CFC2;
+  --shadow-soft: 0 12px 32px -12px rgba(22, 36, 39, 0.1);
+  --shadow-card: 0 22px 48px -18px rgba(15, 118, 110, 0.16);
+  --grid-line: rgba(15, 118, 110, 0.07);
+}
+
+html.dark {
+  --bg: #0D171A;
+  --surface: #152428;
+  --surface-tinted: #1B2E33;
+  --surface-muted: #1E343A;
+  --text-primary: #F4F1EA;
+  --text-secondary: #9FB3B8;
+  --accent-primary: #2DD4BF;
+  --accent-fg: #0D171A;
+  --accent-coral: #FF785A;
+  --accent-amber: #FBBF24;
+  --border: #263D42;
+  --shadow-soft: 0 14px 36px -14px rgba(4, 10, 12, 0.55);
+  --shadow-card: 0 24px 48px -18px rgba(4, 10, 12, 0.65);
+  --grid-line: rgba(45, 212, 191, 0.07);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-tinted: var(--surface-tinted);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-accent: var(--accent-primary);
+  --color-accent-fg: var(--accent-fg);
+  --color-coral: var(--accent-coral);
+  --color-amber: var(--accent-amber);
+  --color-line: var(--border);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-code), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+/* Subtle architectural grid texture */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Multi-tone ambient background accents combining Teal and Coral */
+.bg-multi-glow {
+  background-image:
+    radial-gradient(circle at 82% 24%, color-mix(in srgb, var(--accent-coral) 14%, transparent), transparent 46%),
+    radial-gradient(circle at 62% 72%, color-mix(in srgb, var(--accent-primary) 16%, transparent), transparent 52%);
+}
+
+.shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+.shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+/* Focus ring consistency */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media print {
+  body {
+    background: #FAF7F0 !important;
+    color: #162427 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
