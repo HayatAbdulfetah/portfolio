@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s | Hayat Abdulfetah",
   },
   description:
-    "Personal developer portfolio of Hayat Abdulfetah — Fourth-Year Software Engineering Student at Adama Science and Technology University (ASTU) and Full-Stack Developer.",
+    "Fourth-Year Software Engineering student building full-stack web applications with Next.js, React, TypeScript, Node.js, and MongoDB.",
   keywords: [
     "Hayat Abdulfetah",
     "Full-Stack Developer",
@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "Next.js",
     "TypeScript",
     "Node.js",
+    "MongoDB",
     "Addis Ababa",
   ],
   authors: [{ name: profile.name, url: profile.githubUrl }],
@@ -31,15 +32,25 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Hayat Abdulfetah — Full-Stack Developer",
     description:
-      "Fourth-Year Software Engineering Student at ASTU building responsive frontends and full-stack web applications.",
+      "Fourth-Year Software Engineering student building full-stack web applications with Next.js, React, TypeScript, Node.js, and MongoDB.",
+    siteName: "Hayat Abdulfetah — Portfolio",
     type: "website",
     locale: "en_US",
+    images: [
+      {
+        url: "/images/hayat.png",
+        width: 800,
+        height: 800,
+        alt: "Hayat Abdulfetah — Full-Stack Developer",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Hayat Abdulfetah — Full-Stack Developer",
     description:
-      "Fourth-Year Software Engineering Student at ASTU building responsive frontends and full-stack web applications.",
+      "Fourth-Year Software Engineering student building full-stack web applications with Next.js, React, TypeScript, Node.js, and MongoDB.",
+    images: ["/images/hayat.png"],
   },
 };
 
@@ -81,7 +92,7 @@ export default function RootLayout({
           >
             Skip to main content
           </a>
-          <div className="flex min-h-screen flex-col">
+          <div className="flex min-h-screen flex-col overflow-x-hidden">
             <Navbar />
             <main id="main-content" className="flex-1">
               {children}

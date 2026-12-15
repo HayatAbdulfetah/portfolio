@@ -21,8 +21,8 @@ export function AboutSection() {
         {/* Bento-Style Editorial Grid */}
         <div className="mt-12 grid gap-5 lg:grid-cols-12">
           {/* Portrait Card */}
-          <Reveal className="h-full lg:col-span-5 lg:row-span-2">
-            <div className="flex h-full flex-col gap-4 rounded-3xl border border-line bg-surface p-3.5 shadow-soft">
+          <Reveal className="h-full min-w-0 lg:col-span-5 lg:row-span-2">
+            <div className="flex h-full min-w-0 flex-col gap-4 rounded-3xl border border-line bg-surface p-3.5 shadow-soft">
               <div className="relative flex-1 min-h-[300px] w-full overflow-hidden rounded-xl bg-surface-muted">
                 <Image
                   src={profile.portraitPath}
@@ -34,22 +34,22 @@ export function AboutSection() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5">
-                <div className="rounded-xl border border-line bg-bg/85 px-3 py-2.5">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <div className="min-w-0 rounded-xl border border-line bg-bg/85 px-3 py-2.5">
                   <div className="flex items-center gap-1.5 text-xs font-medium text-accent">
-                    <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
+                    <GraduationCap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>University</span>
                   </div>
-                  <p className="mt-1 text-xs font-semibold text-ink">
-                    ASTU · Year 4 SE
+                  <p className="mt-1 text-xs font-semibold leading-snug text-ink">
+                    ASTU · 4th-Year Software Engineering
                   </p>
                 </div>
-                <div className="rounded-xl border border-line bg-bg/85 px-3 py-2.5">
+                <div className="min-w-0 rounded-xl border border-line bg-bg/85 px-3 py-2.5">
                   <div className="flex items-center gap-1.5 text-xs font-medium text-coral">
-                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                    <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>Location</span>
                   </div>
-                  <p className="mt-1 text-xs font-semibold text-ink">
+                  <p className="mt-1 text-xs font-semibold leading-snug text-ink">
                     Addis Ababa, ET
                   </p>
                 </div>
@@ -58,8 +58,8 @@ export function AboutSection() {
           </Reveal>
 
           {/* Bio Narrative Card */}
-          <Reveal delay={0.05} className="lg:col-span-7">
-            <div className="rounded-3xl border border-line bg-surface p-6 shadow-soft sm:p-8">
+          <Reveal delay={0.05} className="min-w-0 lg:col-span-7">
+            <div className="min-w-0 rounded-3xl border border-line bg-surface p-6 shadow-soft sm:p-8">
               <div className="space-y-4 text-base leading-relaxed text-muted">
                 {profile.aboutParagraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
@@ -77,9 +77,9 @@ export function AboutSection() {
           </Reveal>
 
           {/* Compact Bento Highlights: Education, Full-Stack Focus, Team Collaboration */}
-          <Reveal delay={0.1} className="lg:col-span-7">
-            <div className="grid gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs transition-colors hover:border-accent/50">
+          <Reveal delay={0.1} className="min-w-0 lg:col-span-7">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="min-w-0 rounded-2xl border border-line bg-surface p-5 shadow-xs transition-colors hover:border-accent/50">
                 <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-accent/30 bg-accent/12 text-accent">
                   <GraduationCap className="h-4 w-4" aria-hidden="true" />
                 </span>
@@ -91,7 +91,7 @@ export function AboutSection() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs transition-colors hover:border-amber/70">
+              <div className="min-w-0 rounded-2xl border border-line bg-surface p-5 shadow-xs transition-colors hover:border-amber/70">
                 <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-amber/35 bg-amber/12 text-amber">
                   <Code2 className="h-4 w-4" aria-hidden="true" />
                 </span>
@@ -103,7 +103,7 @@ export function AboutSection() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs transition-colors hover:border-coral/50">
+              <div className="min-w-0 rounded-2xl border border-line bg-surface p-5 shadow-xs transition-colors hover:border-coral/50">
                 <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-coral/30 bg-coral/12 text-coral">
                   <Users className="h-4 w-4" aria-hidden="true" />
                 </span>

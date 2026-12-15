@@ -33,7 +33,7 @@ export default function ResumePage() {
             {profile.name}
           </h1>
           <p className="mt-1 text-base font-semibold text-accent">
-            {profile.headline} · {profile.academicStatus}
+            {profile.headline}
           </p>
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
             <span>{profile.location}</span>
