@@ -21,20 +21,20 @@ export function AboutSection() {
         {/* Bento-Style Editorial Grid */}
         <div className="mt-12 grid gap-5 lg:grid-cols-12">
           {/* Portrait Card */}
-          <Reveal className="lg:col-span-5 lg:row-span-2">
-            <div className="flex h-full flex-col justify-between rounded-3xl border border-line bg-surface p-3.5 shadow-soft">
-              <div className="relative aspect-square overflow-hidden rounded-2xl bg-surface-muted">
+          <Reveal className="h-full lg:col-span-5 lg:row-span-2">
+            <div className="flex h-full flex-col gap-4 rounded-3xl border border-line bg-surface p-3.5 shadow-soft">
+              <div className="relative flex-1 min-h-[300px] w-full overflow-hidden rounded-xl bg-surface-muted">
                 <Image
                   src={profile.portraitPath}
                   alt="Portrait of Hayat Abdulfetah"
                   fill
                   sizes="(max-width: 1024px) 100vw, 420px"
-                  className="object-cover object-top"
+                  className="h-full w-full object-cover object-top"
                   priority
                 />
               </div>
 
-              <div className="mt-3.5 grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-2 gap-2.5">
                 <div className="rounded-xl border border-line bg-bg/85 px-3 py-2.5">
                   <div className="flex items-center gap-1.5 text-xs font-medium text-accent">
                     <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
