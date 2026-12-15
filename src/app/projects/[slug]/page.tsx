@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, CheckCircle2, Github } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CheckCircle2, Github, Layers } from "lucide-react";
 import { projects } from "@/data/projects";
 import { Badge } from "@/components/ui/Badge";
 import { ProjectPreview } from "@/components/projects/ProjectPreview";
@@ -64,19 +64,19 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </div>
         ) : null}
 
-        <div className="mt-8 space-y-6">
+        <div className="mt-8 space-y-7">
           <section>
             <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
-              Overview
+              1. Overview &amp; Problem Solved
             </h2>
             <p className="mt-2.5 text-base leading-relaxed text-muted">
-              {project.fullDescription}
+              {project.problemAndOverview}
             </p>
           </section>
 
           <section>
             <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
-              Role & Technical Contributions
+              2. My Role &amp; Contributions
             </h2>
             <ul className="mt-3 space-y-2.5">
               {project.roleAndContributions.map((contribution) => (
@@ -94,13 +94,39 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             </ul>
           </section>
 
-          <section>
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
-              Technologies Used
-            </h2>
-            <div className="mt-3 flex flex-wrap gap-2">
+          <section className="rounded-2xl border border-line bg-bg/70 p-5">
+            <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+              <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+              <h2>3. Technical Architecture &amp; Stack</h2>
+            </div>
+            <p className="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+              {project.architectureSummary}
+            </p>
+            <div className="mt-3.5 flex flex-wrap gap-2">
               {project.technologies.map((tech) => (
-                <Badge key={tech} variant="amber">{tech}</Badge>
+                <Badge key={tech} variant="amber">
+                  {tech}
+                </Badge>
+              ))}
+            </div>
+          </section>
+
+          <section>
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-coral">
+              4. Key Features Implemented
+            </h2>
+            <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+              {project.keyFeatures.map((feature) => (
+                <div
+                  key={feature}
+                  className="flex items-center gap-2 rounded-xl border border-line bg-bg/60 px-3.5 py-2.5 text-sm font-medium text-ink"
+                >
+                  <span
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-coral"
+                    aria-hidden="true"
+                  />
+                  <span>{feature}</span>
+                </div>
               ))}
             </div>
           </section>

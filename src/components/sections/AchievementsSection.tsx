@@ -21,7 +21,7 @@ export function AchievementsSection() {
           title="Milestones across hackathons, bootcamps, and internships."
         />
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {achievements.map((item, index) => {
             const Icon = ACHIEVEMENT_ICONS[item.id] ?? Award;
             return (

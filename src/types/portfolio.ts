@@ -1,25 +1,42 @@
+export type ProjectCategoryFilter =
+  | "All"
+  | "Full-Stack"
+  | "Frontend & UI"
+  | "Backend & APIs";
+
+export type ProjectCategory = Exclude<ProjectCategoryFilter, "All">;
+
 export type ProjectPreviewType =
   | "afya"
-  | "pennywise"
-  | "ecommerce"
+  | "rbac"
+  | "flora"
   | "gasha"
+  | "pennywise"
   | "bootcamp"
+  | "openpath"
+  | "aisyncso"
+  | "rest-apis"
   | "voting"
-  | "task-api"
   | "kawaii";
 
 export interface ProjectItem {
   slug: string;
   title: string;
   subtitle: string;
-  category: string;
+  category: ProjectCategory;
   context: string;
-  status: "Completed" | "In Development" | "Team Project" | "Collaborative";
+  status:
+    | "Completed"
+    | "In Progress"
+    | "Team Project"
+    | "Collaborative"
+    | "Internship";
   featured: boolean;
   shortDescription: string;
-  fullDescription: string;
+  problemAndOverview: string;
   roleAndContributions: string[];
-  highlights: string[];
+  architectureSummary: string;
+  keyFeatures: string[];
   technologies: string[];
   previewType: ProjectPreviewType;
   githubUrl?: string;
@@ -60,7 +77,9 @@ export interface ProfileData {
   headline: string;
   academicStatus: string;
   university: string;
+  school: string;
   location: string;
+  availabilityLabel: string;
   email: string;
   githubUrl: string;
   linkedinUrl: string;

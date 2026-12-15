@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Eye, Github } from "lucide-react";
+import { ArrowUpRight, BookOpen, Github } from "lucide-react";
 import { ProjectItem } from "@/types/portfolio";
 import { Badge } from "@/components/ui/Badge";
 import { ProjectPreview } from "@/components/projects/ProjectPreview";
@@ -24,10 +24,11 @@ export function FeaturedProjectCard({
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.14 }}
-      transition={{ duration: 0.45, delay: 0.05 * index, ease: [0.22, 1, 0.36, 1] }}
+      layout
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 12 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className="group relative overflow-hidden rounded-3xl border border-line bg-surface p-6 shadow-soft transition-colors duration-200 hover:border-amber/70 sm:p-8"
     >
       <div className="grid items-center gap-7 lg:grid-cols-12 lg:gap-10">
@@ -61,20 +62,22 @@ export function FeaturedProjectCard({
             </p>
 
             <ul className="mt-4 grid grid-cols-1 gap-1.5 text-sm text-ink sm:grid-cols-2">
-              {project.highlights.map((highlight) => (
-                <li key={highlight} className="flex items-center gap-2">
+              {project.keyFeatures.map((feature) => (
+                <li key={feature} className="flex items-center gap-2">
                   <span
                     className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
                     aria-hidden="true"
                   />
-                  <span className="truncate">{highlight}</span>
+                  <span className="truncate">{feature}</span>
                 </li>
               ))}
             </ul>
 
             <div className="mt-5 flex flex-wrap gap-2">
               {project.technologies.map((tech) => (
-                <Badge key={tech} variant="amber">{tech}</Badge>
+                <Badge key={tech} variant="amber">
+                  {tech}
+                </Badge>
               ))}
             </div>
           </div>
@@ -83,10 +86,10 @@ export function FeaturedProjectCard({
             <button
               type="button"
               onClick={() => onSelect(project)}
-              className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-medium text-accent-fg transition-transform duration-150 hover:-translate-y-0.5 hover:opacity-95"
+              className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg transition-transform duration-150 hover:-translate-y-0.5 hover:opacity-95"
             >
-              <Eye className="h-4 w-4" aria-hidden="true" />
-              <span>View Project</span>
+              <BookOpen className="h-4 w-4" aria-hidden="true" />
+              <span>Case Study</span>
             </button>
 
             {project.liveUrl ? (
@@ -117,7 +120,7 @@ export function FeaturedProjectCard({
               href={`/projects/${project.slug}`}
               className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-muted transition-colors hover:text-accent"
             >
-              <span>Details</span>
+              <span>View Details</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>

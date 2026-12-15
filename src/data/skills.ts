@@ -3,44 +3,53 @@ import { SkillGroup } from "@/types/portfolio";
 export const skillGroups: SkillGroup[] = [
   {
     id: "languages",
-    title: "Programming Languages",
-    description: "Core languages used across web applications, backend services, and algorithmic problem solving.",
-    items: ["JavaScript", "TypeScript", "Python", "C++"],
+    title: "Languages",
+    description:
+      "Core programming languages used across web applications, backend services, and algorithmic problem solving.",
+    items: ["TypeScript", "JavaScript", "Python", "Java", "C++"],
   },
   {
     id: "frontend",
-    title: "Frontend Development",
-    description: "Building responsive, accessible interfaces with modern component architecture.",
-    items: ["HTML", "CSS", "React", "Next.js", "Tailwind CSS"],
+    title: "Frontend",
+    description:
+      "Component architecture, state management, schema-validated forms, and accessible responsive styling.",
+    items: [
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "HTML5",
+      "CSS3",
+      "shadcn/ui",
+      "Redux Toolkit",
+      "React Hook Form",
+      "Zod",
+    ],
   },
   {
     id: "backend",
-    title: "Backend Development",
-    description: "Designing structured server routes, middleware, and RESTful APIs.",
-    items: ["Node.js", "Express.js"],
+    title: "Backend & APIs",
+    description:
+      "Designing RESTful endpoints, role-based access control, JWT authentication, and server-side workflows.",
+    items: [
+      "Node.js",
+      "Express.js",
+      "REST API Design",
+      "JWT Authentication",
+      "Java Servlets & JDBC",
+    ],
   },
   {
     id: "databases",
     title: "Databases",
-    description: "Modeling application data and managing persistent storage.",
-    items: ["MongoDB"],
+    description:
+      "Schema modeling, query optimization, and cloud-hosted document persistence.",
+    items: ["MongoDB", "MongoDB Atlas", "Mongoose"],
   },
   {
     id: "tools",
-    title: "Development Tools",
-    description: "Daily workflow tools for version control, code review, and local development.",
-    items: ["Git", "GitHub", "VS Code"],
-  },
-  {
-    id: "competencies",
-    title: "Core Competencies",
-    description: "Engineering fundamentals applied across coursework, internships, and team builds.",
-    items: [
-      "Data Structures & Algorithms",
-      "Problem Solving",
-      "Responsive Web Design",
-      "API Development",
-      "Team Collaboration",
-    ],
+    title: "Tools & DevOps",
+    description:
+      "Daily workflow tools for version control, containerization, API testing, and local development.",
+    items: ["Git", "GitHub", "Docker", "Postman", "VS Code"],
   },
 ];

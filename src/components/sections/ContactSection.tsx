@@ -13,6 +13,7 @@ import {
   Send,
 } from "lucide-react";
 import { profile } from "@/data/profile";
+import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -95,11 +96,14 @@ export function ContactSection() {
         aria-hidden="true"
       />
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Contact"
-          title="Let's connect on engineering roles and collaborations."
-          description="Open to software engineering internships, junior full-stack opportunities, and collaborative technical projects."
-        />
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeading
+            eyebrow="Contact"
+            title="Let's connect on engineering roles and collaborations."
+            description="Open to software engineering internships, junior full-stack opportunities, and collaborative technical projects."
+          />
+          <AvailabilityBadge className="self-start sm:self-auto" />
+        </div>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
@@ -133,12 +137,12 @@ export function ContactSection() {
                       {copied ? (
                         <>
                           <Check className="h-3.5 w-3.5 text-accent" />
-                          <span>Copied</span>
+                          <span>Copied!</span>
                         </>
                       ) : (
                         <>
                           <Copy className="h-3.5 w-3.5" />
-                          <span>Copy</span>
+                          <span>Copy Email</span>
                         </>
                       )}
                     </button>

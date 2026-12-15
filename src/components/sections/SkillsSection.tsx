@@ -28,14 +28,16 @@ export function SkillsSection() {
         <SectionHeading
           eyebrow="Technical Skills"
           title="Tools and engineering foundations I work with."
-          description="Organized across languages, frontend and backend development, databases, and collaborative engineering practices."
+          description="Grouped across programming languages, frontend architecture, backend APIs, databases, and developer tooling."
         />
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {skillGroups.map((group, index) => {
             const Icon = GROUP_ICONS[group.id] ?? Code2;
+            const spanClass =
+              index < 3 ? "lg:col-span-2" : "lg:col-span-3";
             return (
-              <Reveal key={group.id} delay={0.04 * index}>
+              <Reveal key={group.id} delay={0.04 * index} className={spanClass}>
                 <div className="flex h-full flex-col justify-between rounded-2xl border border-line bg-surface p-6 shadow-xs transition-colors duration-200 hover:border-amber/70">
                   <div>
                     <div className="flex items-center gap-3">

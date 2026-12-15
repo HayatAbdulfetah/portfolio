@@ -68,7 +68,7 @@ export default function ResumePage() {
               {profile.university}
             </p>
             <span className="text-sm text-muted">
-              B.Sc. in Software Engineering (4th Year)
+              {profile.school} · B.Sc. Software Engineering (4th Year)
             </span>
           </div>
         </section>

@@ -14,6 +14,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { profile } from "@/data/profile";
+import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
 import { cn } from "@/lib/utils";
 
 const FOCUS_LAYERS = [
@@ -21,27 +22,45 @@ const FOCUS_LAYERS = [
     id: "frontend",
     label: "Frontend",
     icon: Layers,
-    summary: "Responsive interfaces, accessible layouts, and clean motion systems.",
-    stack: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+    summary:
+      "Responsive interfaces, Next.js App Router architecture, state management, and accessible UI.",
+    stack: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Redux Toolkit",
+    ],
   },
   {
     id: "backend",
     label: "Backend",
     icon: Code2,
-    summary: "Structured REST APIs, authentication flows, and MongoDB persistence.",
-    stack: ["Node.js", "Express.js", "MongoDB", "REST APIs"],
+    summary:
+      "Structured REST APIs, JWT authentication, role-based access, and MongoDB Atlas persistence.",
+    stack: [
+      "Node.js",
+      "Express.js",
+      "MongoDB Atlas",
+      "Mongoose",
+      "JWT Auth",
+      "REST APIs",
+    ],
   },
   {
     id: "core",
     label: "Foundations",
     icon: Cpu,
-    summary: "Algorithmic problem solving, data structures, and team collaboration.",
-    stack: ["Python", "C++", "DSA", "Git & GitHub"],
+    summary:
+      "Multi-language foundations, containerized local tooling, and collaborative workflows.",
+    stack: ["Python", "Java", "C++", "Docker", "Git & GitHub", "Postman"],
   },
 ] as const;
 
 export function HeroSection() {
-  const [activeLayer, setActiveLayer] = useState<(typeof FOCUS_LAYERS)[number]["id"]>("frontend");
+  const [activeLayer, setActiveLayer] =
+    useState<(typeof FOCUS_LAYERS)[number]["id"]>("frontend");
   const currentLayer =
     FOCUS_LAYERS.find((layer) => layer.id === activeLayer) ?? FOCUS_LAYERS[0];
 
@@ -68,14 +87,12 @@ export function HeroSection() {
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7"
           >
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-medium text-muted shadow-xs">
-              <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-              <span className="inline-flex items-center gap-1 text-ink">
-                <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+            <div className="flex flex-wrap items-center gap-2.5">
+              <AvailabilityBadge />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/90 px-3 py-1.5 text-xs font-medium text-muted">
+                <MapPin className="h-3.5 w-3.5 text-coral" aria-hidden="true" />
                 {profile.location}
               </span>
-              <span aria-hidden="true">·</span>
-              <span>{profile.academicStatus}</span>
             </div>
 
             <p className="mt-7 font-mono text-sm font-medium tracking-wide text-accent">
@@ -84,7 +101,7 @@ export function HeroSection() {
             <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
               {profile.name}
             </h1>
-            <p className="mt-3 font-display text-xl font-semibold text-muted sm:text-2xl">
+            <p className="mt-3 font-display text-lg font-semibold text-muted sm:text-xl">
               {profile.headline}
             </p>
 
@@ -129,14 +146,17 @@ export function HeroSection() {
                 <Linkedin className="h-4 w-4" aria-hidden="true" />
                 <span>LinkedIn</span>
               </a>
-              <span className="hidden h-4 w-px bg-line sm:inline-block" aria-hidden="true" />
+              <span
+                className="hidden h-4 w-px bg-line sm:inline-block"
+                aria-hidden="true"
+              />
               <span className="text-xs font-medium text-muted">
-                ASTU · B.Sc. Software Engineering (Year 4)
+                ASTU · {profile.school}
               </span>
             </div>
           </motion.div>
 
-          {/* Right Column: Developer System Composition on Tinted Sage/Teal Frame */}
+          {/* Right Column: Developer System Composition on Tinted Frame */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -214,16 +234,20 @@ export function HeroSection() {
                   <p className="mt-1 font-display text-sm font-semibold text-ink">
                     A2SV Frontend
                   </p>
-                  <p className="mt-0.5 text-xs text-muted">Afya Health Platform</p>
+                  <p className="mt-0.5 text-xs text-muted">
+                    Afya Healthcare Platform
+                  </p>
                 </div>
                 <div className="rounded-2xl border border-line bg-surface p-3.5 transition-colors hover:border-coral/50">
                   <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-coral">
                     Recognition
                   </p>
                   <p className="mt-1 font-display text-sm font-semibold text-ink">
-                    ASTUMSJ Bootcamp
+                    ASTU MSJ Bootcamp
                   </p>
-                  <p className="mt-0.5 text-xs text-muted">2nd Place Team Build</p>
+                  <p className="mt-0.5 text-xs text-muted">
+                    2nd Place Team Award
+                  </p>
                 </div>
               </div>
             </div>

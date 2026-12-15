@@ -3,11 +3,11 @@ import { AchievementItem } from "@/types/portfolio";
 export const achievements: AchievementItem[] = [
   {
     id: "astumsj-second-place",
-    title: "2nd Place — ASTUMSJ Summer Bootcamp",
-    issuer: "ASTUMSJ",
+    title: "ASTU MSJ Summer Bootcamp — 2nd Place Team Award",
+    issuer: "ASTU MSJ",
     category: "Team Competition",
     description:
-      "Earned second place as part of the engineering team that designed and built the Bootcamp Management System.",
+      "Earned second place as part of the team that designed and built the Bootcamp Management System using React, Express, MongoDB, and Nodemailer.",
   },
   {
     id: "digital-bridge-2026",
@@ -16,22 +16,14 @@ export const achievements: AchievementItem[] = [
     year: "2026",
     category: "Hackathon",
     description:
-      "Participated in building accessibility-oriented software solutions focused on inclusive digital experiences.",
+      "Participated in building accessibility-focused software solutions aimed at inclusive digital experiences.",
   },
   {
     id: "a2sv-internship",
-    title: "A2SV Frontend Development Internship",
-    issuer: "A2SV",
+    title: "A2SV Software Engineering Internship",
+    issuer: "A2SV — Afya Healthcare Platform",
     category: "Industry Experience",
     description:
-      "Selected to contribute frontend engineering work to the Afya digital health platform in a collaborative team environment.",
-  },
-  {
-    id: "bootcamp-certificates",
-    title: "Technical Bootcamp Certificates",
-    issuer: "CSE-CLUB & Technical Programs",
-    category: "Training & Credentials",
-    description:
-      "Completed technical training programs spanning full-stack web development, data structures, and algorithms.",
+      "Contributed frontend architecture, Next.js routing, and responsive UI components to the Afya digital healthcare platform.",
   },
 ];

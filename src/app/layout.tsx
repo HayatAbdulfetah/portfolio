@@ -1,28 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
+import { ScrollControls } from "@/components/ui/ScrollControls";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { profile } from "@/data/profile";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono-code",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -30,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s | Hayat Abdulfetah",
   },
   description:
-    "Personal developer portfolio of Hayat Abdulfetah — Fourth-Year Software Engineering Student at ASTU and Full-Stack Developer building modern web applications.",
+    "Personal developer portfolio of Hayat Abdulfetah — Fourth-Year Software Engineering Student at Adama Science and Technology University (ASTU) and Full-Stack Developer.",
   keywords: [
     "Hayat Abdulfetah",
     "Full-Stack Developer",
@@ -86,16 +68,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${inter.variable} ${jakarta.variable} ${jetbrainsMono.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-screen bg-bg text-ink antialiased">
         <ThemeProvider>
+          <ScrollControls />
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-xl focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-fg"

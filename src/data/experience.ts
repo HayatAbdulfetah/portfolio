@@ -6,13 +6,13 @@ export const experiences: ExperienceItem[] = [
     role: "Frontend Developer Intern",
     organization: "A2SV (Africa to Silicon Valley)",
     type: "Internship",
-    timeframe: "Engineering Internship",
+    timeframe: "Software Engineering Internship",
     summary:
-      "Contributed to frontend development on the Afya health platform alongside a collaborative software engineering team.",
+      "Built frontend features, Next.js routing, and responsive UI components for the Afya digital healthcare platform in a collaborative engineering team.",
     highlights: [
-      "Built responsive landing and clinical workflow views for the Afya health platform.",
-      "Implemented interfaces supporting patient-owned health data, clinical encounters, and offline-first vitals tracking.",
-      "Collaborated with teammates through code reviews, UI iterations, and shared engineering workflows.",
+      "Contributed to frontend architecture and Next.js routing across the Afya healthcare platform.",
+      "Implemented responsive landing views, patient-owned health data screens, clinical encounters, and offline-first vitals tracking UI.",
+      "Collaborated with teammates through code reviews, UI refinements, and shared engineering workflows.",
     ],
   },
   {
@@ -22,10 +22,10 @@ export const experiences: ExperienceItem[] = [
     type: "Technical Program",
     timeframe: "Bootcamp Training",
     summary:
-      "Completed structured technical training covering data structures, algorithms, and full-stack web application development.",
+      "Practiced data structures, algorithms, and full-stack web engineering through structured collaborative sprints.",
     highlights: [
-      "Strengthened foundations in data structures and algorithms through regular problem-solving sessions.",
-      "Built and shipped full-stack web projects with React, TypeScript, Node.js, Express.js, and MongoDB.",
+      "Strengthened algorithmic problem solving and core data structures fundamentals.",
+      "Built full-stack web applications using React, TypeScript, Node.js, Express.js, and MongoDB.",
     ],
   },
 ];
